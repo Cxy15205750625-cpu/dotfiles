@@ -131,6 +131,9 @@ openGamehub() {
 
 # makefile
 
+# Vim mode just edit.
+bindkey -v
+KEYTIMEOUT=1
 
 # export MANPATH="/usr/local/man:$MANPATH"
 

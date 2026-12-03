@@ -9,30 +9,27 @@
         ("melpa"  . "https://melpa.org/packages/")))
 (package-initialize)
 
-;; Custom 与主题
 ;; 初始化软件包后再加载 .custom， 放这个文件是因为 emacs 会乱改.emacs . 加载后找到要用的主题。
 (setq custom-file "~/.emacs.custom")
 (load custom-file t)
 
 ;; 禁用之前启用的主题, use new.
 (mapc #'disable-theme custom-enabled-themes)
+;; background
+(setq modus-vivendi-palette-overrides
+      '((bg-main "#242424")
+        (bg-dim "#2C2C2C")))
 (load-theme 'modus-vivendi t)
 
-;; 用个人配色覆盖主题。注释保持淡灰色。
-;; (custom-set-faces
-;; '(font-lock-comment-face ((t (:foreground "#858585" :box nil))))
-;; '(font-lock-comment-delimiter-face ((t (:foreground "#858585" :box nil)))))
-
-;; 字体与窗口
-;; 默认使用 Comic Mono 20 号，text-mode 启用 Comic Sans MS 比例字体。
-(add-to-list 'default-frame-alist '(font . "Comic Mono-20"))
-(set-face-attribute 'variable-pitch nil :family "Comic Sans MS")
-(set-face-attribute 'fixed-pitch nil :family "Comic Mono")
+;; font
+(add-to-list 'default-frame-alist '(font . "Iosevka-20"))
+(set-face-attribute 'variable-pitch nil :family "Iosevka")
+(set-face-attribute 'fixed-pitch nil :family "Iosevka")
 (add-hook 'text-mode-hook #'variable-pitch-mode)
 
-;; 新窗口默认 80 列、35 行。
-(add-to-list 'default-frame-alist '(width . 90))
-(add-to-list 'default-frame-alist '(height . 35))
+;; windows size
+(add-to-list 'default-frame-alist '(width . 135))
+(add-to-list 'default-frame-alist '(height . 30))
 
 ;; 图形界面隐藏工具栏、菜单栏和滚动条。
 (when (display-graphic-p)
@@ -42,6 +39,18 @@
 
 ;; 行号、当前行高亮与光标
 (global-display-line-numbers-mode 1)
+(setq display-line-numbers-type 'relative)
+;; 行号样式
+(set-face-attribute 'line-number nil
+                    :height 0.85)
+
+(set-face-attribute 'line-number-current-line nil
+                    :height 0.85
+                    :weight 'normal
+                    :background 'unspecified)
+(dolist (face '(line-number line-number-current-line fringe))
+  (set-face-background face (face-background 'default)))
+(setq-default display-line-numbers-width 6)
 
 ;; 方块光标。想用 2 像素宽的竖线，可以改为 '(bar . 2)。
 (setq-default cursor-type 'box)
@@ -58,7 +67,6 @@
 (blink-cursor-mode 1)
 
 ;; 自动保存与备份
-;; 空闲 2 秒后，将改动写回原文件。
 (auto-save-visited-mode 1)
 (setq auto-save-visited-interval 2)
 

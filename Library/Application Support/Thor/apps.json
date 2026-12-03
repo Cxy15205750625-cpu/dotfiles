@@ -63,5 +63,10 @@
     "appBundleURL" : "file:\/\/\/System\/Applications\/Preview.app\/",
     "appDisplayName" : "Preview.app",
     "shortcut" : "shift+ctrl+alt+cmd+p"
+  },
+  {
+    "appBundleURL" : "file:\/\/\/System\/Library\/CoreServices\/Finder.app\/",
+    "appDisplayName" : "Finder.app",
+    "shortcut" : "ctrl+alt+cmd+f"
   }
 ]

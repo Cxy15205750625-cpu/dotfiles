@@ -466,7 +466,7 @@
             ]
           },
           {
-            "description": "Thor: hold F18 (right Command) + S for Sourcetree",
+            "description": "Thor: hold F18 (right Command) + S for Sourcetree or F for Finder",
             "manipulators": [
               {
                 "from": {
@@ -551,6 +551,35 @@
                 "to": [
                   {
                     "key_code": "s",
+                    "modifiers": [
+                      "left_control",
+                      "left_option",
+                      "left_command"
+                    ],
+                    "repeat": false
+                  }
+                ],
+                "type": "basic"
+              },
+              {
+                "conditions": [
+                  {
+                    "name": "thor_f18_held",
+                    "type": "variable_if",
+                    "value": 1
+                  }
+                ],
+                "from": {
+                  "key_code": "f",
+                  "modifiers": {
+                    "optional": [
+                      "any"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "f",
                     "modifiers": [
                       "left_control",
                       "left_option",
