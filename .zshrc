@@ -61,7 +61,7 @@ SAVEHIST=10000
 # fpath 是 zsh 查找可自动加载函数的路径列表。这里把 Docker 的补全目录加到最前面。
 # autoload 登记 compinit，下面一行在 Docker 补全尚未登记时调用它。
 # The following lines have been added by Docker Desktop to enable Docker CLI completions.
-plugins=(git zoxide fzf zsh-autosuggestions zsh-syntax-highlighting)
+plugins=(fzf zsh-autosuggestions zsh-syntax-highlighting)
 fpath=("$HOME/.docker/completions" $fpath)
 autoload -Uz compinit
 (( ${+_comps[docker]} )) || compinit
@@ -105,8 +105,8 @@ cdDoc(){
 }
 
 ### CD LAB
-cdLAB(){
-cd /Users/chenxinyi/Documents/LAB
+cdSpell(){
+cd /Users/chenxinyi/Documents/Spell
 }
 
 ###CD Desktop
@@ -122,7 +122,7 @@ cdGsconfig() {
 ## gamehub 启动命令
 openGamehub() {
   if pgrep -x GameHub >/dev/null; then
-    print '请先正常退出 GameHub，再执行 openGamehub。'
+    print 'Please quit first.'
     return 1
   fi
   nohup python3 "$HOME/.local/share/gamehub-steam-443/gamehub_steam_443.py" \

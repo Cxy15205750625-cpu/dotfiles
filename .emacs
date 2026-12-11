@@ -13,18 +13,22 @@
 (setq custom-file "~/.emacs.custom")
 (load custom-file t)
 
+;; Max the frame.
+(add-to-list 'initial-frame-alist
+             '(fullscreen . fullboth))
+
 ;; 禁用之前启用的主题, use new.
 (mapc #'disable-theme custom-enabled-themes)
-;; background
+
 (setq modus-vivendi-palette-overrides
       '((bg-main "#242424")
         (bg-dim "#2C2C2C")))
 (load-theme 'modus-vivendi t)
 
 ;; font
-(add-to-list 'default-frame-alist '(font . "Iosevka-20"))
-(set-face-attribute 'variable-pitch nil :family "Iosevka")
-(set-face-attribute 'fixed-pitch nil :family "Iosevka")
+(add-to-list 'default-frame-alist '(font . "SF Mono-20"))
+(set-face-attribute 'variable-pitch nil :family "SF Mono")
+(set-face-attribute 'fixed-pitch nil :family "SF mono")
 (add-hook 'text-mode-hook #'variable-pitch-mode)
 
 ;; windows size
@@ -102,6 +106,13 @@
         company-tooltip-align-annotations t
         company-backends '((company-capf company-dabbrev-code)
                            company-dabbrev))
+  
+;; 使用 Tab 确认补全，回车保持原有功能
+(with-eval-after-load 'company
+  (define-key company-active-map (kbd "RET") nil)
+  (define-key company-active-map (kbd "<return>") nil)
+  (define-key company-active-map (kbd "TAB") #'company-complete-selection)
+  (define-key company-active-map (kbd "<tab>") #'company-complete-selection))
   (global-company-mode 1)
 
   ;; 编程模式里的 TAB 有候选时接受补全，否则先缩进再触发补全。
@@ -138,3 +149,6 @@
 (ido-mode 1)
 (ido-everywhere 1)
 
+;; open mit-scheme
+(setq scheme-program-name "/opt/homebrew/bin/mit-scheme")
+(put 'downcase-region 'disabled nil)

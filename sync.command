@@ -24,7 +24,7 @@ files=(
   .config/fish/config.fish
   .config/karabiner/karabiner.json
   'Library/Application Support/Thor/apps.json'
-  projects/LAB/.vscode/settings.json
+  projects/Spell/.vscode/settings.json
   squirrel.custom.yaml
   "$ghostty_dir/config.ghostty"
   "$ghostty_dir/shaders/cursor_warp.glsl"
@@ -36,7 +36,7 @@ failed=0
 changes=0
 for relative in "${files[@]}"; do
   case $relative in
-    projects/LAB/*) source="$HOME/Documents/${relative#projects/}" ;;
+    projects/Spell/*) source="$HOME/Documents/${relative#projects/}" ;;
     squirrel.custom.yaml) source="$HOME/Library/Rime/$relative" ;;
     *) source="$HOME/$relative" ;;
   esac
