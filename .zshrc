@@ -8,7 +8,7 @@ export ZSH="$HOME/.oh-my-zsh"
 # load a random theme each time Oh My Zsh is loaded, in which case,
 # to know which specific one was loaded, run: echo $RANDOM_THEME
 # See https://github.com/ohmyzsh/ohmyzsh/wiki/Themes
-ZSH_THEME="blinks"
+ZSH_THEME="minimal"
 
 # History.
 HISTFILE="$HOME/.zsh_history"
@@ -66,6 +66,7 @@ fpath=("$HOME/.docker/completions" $fpath)
 autoload -Uz compinit
 (( ${+_comps[docker]} )) || compinit
 
+zstyle ':omz:alpha:lib:git' async-prompt no
 source $ZSH/oh-my-zsh.sh
 
 # User configuration
@@ -99,19 +100,9 @@ cdCS50X(){
   cd /Users/chenxinyi/Documents/LAB/CS50X/Repositories_C
 }
 
-### CD Documents folder
-cdDoc(){
-  cd /Users/chenxinyi/Documents
-}
-
-### CD LAB
+### CD Spell
 cdSpell(){
 cd /Users/chenxinyi/Documents/Spell
-}
-
-###CD Desktop
-cdDes(){
-cd /Users/chenxinyi/Desktop
 }
 
 ###CD Ghostty config
@@ -122,8 +113,6 @@ cdGsconfig() {
 ## gamehub 启动命令
 openGamehub() {
   if pgrep -x GameHub >/dev/null; then
-    print 'Please quit first.'
-    return 1
   fi
   nohup python3 "$HOME/.local/share/gamehub-steam-443/gamehub_steam_443.py" \
     >"$HOME/Library/Logs/gamehub-steam-443.log" 2>&1 </dev/null &!
